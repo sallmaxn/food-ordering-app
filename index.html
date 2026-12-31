@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kovai Kitchen — Food Ordering Demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🍛 Kovai Kitchen</h1>
+  <p>Portfolio demo by Salman Paris · No real payments</p>
+  <nav>
+    <button onclick="showView('menu')">Menu</button>
+    <button onclick="showView('cart')">Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="showView('orders')">My Orders</button>
+    <button onclick="showView('admin')">Admin</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-menu">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search dishes…" oninput="renderMenu()">
+      <select id="category" onchange="renderMenu()">
+        <option value="">All categories</option><option>Breakfast</option><option>Main Course</option>
+        <option>Biryani</option><option>Snacks</option><option>Desserts</option><option>Beverages</option>
+      </select>
+      <label><input type="checkbox" id="vegOnly" onchange="renderMenu()"> Veg only</label>
+    </div>
+    <div id="menuGrid" class="grid"></div>
+  </section>
+
+  <section id="view-cart" hidden>
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div id="bill"></div>
+    <h3>Checkout (demo)</h3>
+    <input id="custName" placeholder="Your name">
+    <input id="custPhone" placeholder="Phone">
+    <input id="custAddress" placeholder="Delivery address">
+    <button class="primary" onclick="placeOrder()">Place Demo Order</button>
+  </section>
+
+  <section id="view-orders" hidden>
+    <h2>Order Tracking</h2>
+    <div id="orderList"></div>
+  </section>
+
+  <section id="view-admin" hidden>
+    <h2>Admin Dashboard</h2>
+    <div id="adminStats" class="stats"></div>
+    <h3>Orders</h3><div id="adminOrders"></div>
+    <h3>Add Menu Item</h3>
+    <input id="newName" placeholder="Dish name">
+    <input id="newPrice" type="number" placeholder="Price ₹">
+    <select id="newCategory"><option>Breakfast</option><option>Main Course</option><option>Biryani</option><option>Snacks</option><option>Desserts</option><option>Beverages</option></select>
+    <label><input type="checkbox" id="newVeg"> Veg</label>
+    <button class="primary" onclick="addMenuItem()">Add Item</button>
+    <h3>Menu Management</h3><div id="adminMenu"></div>
+  </section>
+</main>
+<footer>Demo project — frontend → REST API (ASP.NET Core) → SQL Server. See README.md.</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fff8f0;color:#222}
+header{background:#b33a1f;color:#fff;padding:20px;text-align:center}header h1{margin:0}
+nav button{margin:4px;padding:8px 14px;border:0;border-radius:20px;cursor:pointer;font-weight:600}
+main{max-width:1000px;margin:auto;padding:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.filters input,.filters select,input,select{padding:9px;border:1px solid #ccc;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h3{margin:0 0 6px}.price{font-weight:700;color:#b33a1f}.veg{color:green}.nonveg{color:#a00}
+button.primary{background:#b33a1f;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:10px;margin:8px 0}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:#fff;padding:16px;border-radius:12px;min-width:140px;text-align:center}
+.stat b{font-size:24px;display:block}.timeline{color:#555;font-size:14px}
+footer{text-align:center;padding:20px;color:#666}
+@media(max-width:600px){.filters{flex-direction:column}}
