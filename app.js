@@ -32,15 +32,16 @@ function renderCart(){const t=totals();$("cartCount").textContent=t.count;
 $("cartItems").innerHTML=t.count?Object.entries(cart).map(([id,q])=>{const m=menu.find(x=>x.id==id);return`<div class="cartRow"><img src="${m.img}"><div><b>${m.name}</b><br><small>${inr(m.price)}</small></div>
 <div class="qty"><button onclick="setQty(${id},-1)">−</button><b>${q}</b><button onclick="setQty(${id},1)">+</button></div></div>`}).join("")
 :`<p class="muted">Your cart is empty. Add something tasty 🍽</p>`;
-$("bill").innerHTML=t.count?`<div class="billRow"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
+$("checkoutBtn").disabled=!t.count;$("bill").innerHTML=t.count?`<div class="billRow"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
 <div class="billRow"><span>GST (5%)</span><span>${inr(t.gst)}</span></div>
 <div class="billRow"><span>Delivery</span><span>${t.del?inr(t.del):"FREE 🎉"}</span></div>
 <div class="billRow total"><span>To pay</span><span>${inr(t.total)}</span></div>`:""}
-function openCart(){$("overlay").classList.add("show");$("drawer").classList.add("show")}
-function openCheckout(){if(!totals().count)return toast("Cart is empty");$("drawer").classList.remove("show");$("checkout").classList.add("show")}
-function closeAll(){["overlay","drawer","checkout"].forEach(id=>$(id).classList.remove("show"))}
+function openCart(){const o=$("overlay");o.hidden=false;requestAnimationFrame(()=>{o.classList.add("show");$("drawer").classList.add("show");$("drawer").setAttribute("aria-hidden","false");document.body.classList.add("locked")})}
+function openCheckout(){if(!totals().count)return toast("Add an item first");$("drawer").classList.remove("show");$("drawer").setAttribute("aria-hidden","true");const o=$("overlay"),m=$("checkout");o.hidden=false;m.hidden=false;requestAnimationFrame(()=>{o.classList.add("show");m.classList.add("show");m.setAttribute("aria-hidden","false");document.body.classList.add("locked");$("custName").focus()})}
+function closeAll(){["overlay","drawer","checkout"].forEach(id=>$(id).classList.remove("show"));$("drawer").setAttribute("aria-hidden","true");$("checkout").setAttribute("aria-hidden","true");document.body.classList.remove("locked");setTimeout(()=>{if(!$("checkout").classList.contains("show"))$("checkout").hidden=true;if(!$("overlay").classList.contains("show"))$("overlay").hidden=true},320)}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 const stages=["Placed","Preparing","On the way","Delivered"];
-function placeOrder(){const name=$("custName").value.trim()||"Guest",t=totals();
+function placeOrder(){const t=totals();if(!t.count){closeAll();return toast("Cart is empty")}const name=$("custName").value.trim(),phone=$("custPhone").value.trim(),addr=$("custAddr").value.trim();if(!name)return toast("Enter your name");if(phone.replace(/\D/g,"").length<10)return toast("Enter a valid phone number");if(!addr)return toast("Enter delivery address");
 const order={id:"DEMO-"+(seq++),name,total:t.total,stage:0,items:t.count};
 orders.unshift(order);cart={};renderCart();closeAll();renderTrack(order);renderAdmin();
 toast("Order "+order.id+" placed 🎉");$("track").scrollIntoView({behavior:"smooth"})}

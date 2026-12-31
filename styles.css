@@ -76,8 +76,8 @@ input,select{width:100%;padding:14px 16px;border:1.5px solid #e5d8c4;border-radi
 .arch div{flex:1;min-width:200px;background:#fff8ef;border:1.5px solid #f0e2cb;border-radius:20px;padding:24px}
 .arch span{font-size:26px;color:#e86a17}.arch p{color:#7a6a58;margin-top:6px;line-height:1.5}
 footer{background:#0c1f16;color:#cbbfa9;padding:34px 0;margin-top:50px}footer a{color:#ffb25e}
-.overlay{position:fixed;inset:0;background:rgba(10,20,15,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s;z-index:60}
-.overlay.show{opacity:1;pointer-events:auto}
+.overlay{position:fixed;inset:0;visibility:hidden;background:rgba(10,20,15,.55);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.3s;z-index:60}
+.overlay.show{opacity:1;visibility:visible;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,92vw);background:#fff;z-index:70;transform:translateX(105%);transition:.4s cubic-bezier(.2,.9,.25,1);padding:26px;overflow:auto}
 .drawer.show{transform:none}.drawerHead{display:flex;justify-content:space-between;align-items:center}
 .drawerHead button,.x{background:#f3e9da;border:0;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px}
@@ -85,10 +85,15 @@ footer{background:#0c1f16;color:#cbbfa9;padding:34px 0;margin-top:50px}footer a{
 .cartRow img{width:64px;height:64px;border-radius:14px;object-fit:cover}
 .qty{margin-left:auto;display:flex;gap:8px;align-items:center}.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid #e5d8c4;background:#fff;cursor:pointer;font-weight:800}
 .billRow{display:flex;justify-content:space-between;padding:7px 0;color:#5c4f3e}.billRow.total{font-weight:800;color:#1c2420;font-size:18px;border-top:1.5px dashed #e5d8c4;margin-top:8px;padding-top:14px}
-.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s}
-.modal.show{opacity:1;pointer-events:auto}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(10,20,15,.55);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:.3s}
+.modal[hidden],.overlay[hidden]{display:none!important}
+.modal.show{opacity:1;visibility:visible;pointer-events:auto}
 .modalCard{background:#fff;width:min(430px,92vw);border-radius:28px;padding:34px;position:relative;transform:translateY(24px) scale(.97);transition:.35s}
 .modal.show .modalCard{transform:none}.modalCard h3{font-family:Fraunces,serif;font-size:30px;margin-bottom:14px}.x{position:absolute;top:18px;right:18px}
 .toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#123c2b;color:#fff;padding:15px 26px;border-radius:999px;font-weight:700;z-index:90;transition:.4s;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:820px){nav{display:none}.features{grid-template-columns:1fr 1fr}.floatCard{display:none}.adminGrid{grid-template-columns:1fr}.panel{padding:28px 20px}.heroIn{padding-top:110px}}
+
+.primary:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.modalCard input{display:block;width:100%;margin:12px 0;padding:15px 16px;border:1.5px solid #e5d8c4;border-radius:14px;font:inherit;background:#fff}
+body.locked{overflow:hidden}

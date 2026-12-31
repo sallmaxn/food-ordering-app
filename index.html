@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kovai Kitchen — Food Ordering Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css"></head>
+<link rel="stylesheet" href="styles.css?v=4"></head>
 <body>
 <header class="glass"><div class="wrap nav">
 <a class="brand" href="#"><span class="logo">🍽</span><span><b>Kovai Kitchen</b><small>Coimbatore · Portfolio demo</small></span></a>
@@ -56,13 +56,13 @@
 
 <footer><div class="wrap">Kovai Kitchen — portfolio demo · No real payments · Built by Salman Paris · <a href="https://github.com/sallmaxn/food-ordering-app">GitHub</a></div></footer>
 
-<div class="overlay" id="overlay" onclick="closeAll()"></div>
-<aside class="drawer" id="drawer"><div class="drawerHead"><h3>Your cart</h3><button onclick="closeAll()">✕</button></div>
+<div class="overlay" id="overlay" hidden onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><div class="drawerHead"><h3>Your cart</h3><button onclick="closeAll()">✕</button></div>
 <div id="cartItems"></div><div id="bill"></div>
-<button class="primary big" onclick="openCheckout()">Checkout →</button></aside>
+<button class="primary big" id="checkoutBtn" onclick="openCheckout()" disabled>Checkout →</button></aside>
 
-<div class="modal" id="checkout"><div class="modalCard"><button class="x" onclick="closeAll()">✕</button>
-<h3>Checkout</h3><input id="custName" placeholder="Your name"><input id="custAddr" placeholder="Delivery address, Coimbatore">
-<button class="primary big" onclick="placeOrder()">Place demo order</button><p class="muted">Demo only — no payment is taken.</p></div></div>
+<div class="modal" id="checkout" hidden aria-hidden="true" onclick="if(event.target===this)closeAll()"><div class="modalCard" role="dialog" aria-modal="true" aria-label="Checkout"><button class="x" type="button" aria-label="Close checkout" onclick="closeAll()">✕</button>
+<h3>Checkout</h3><p class="muted">Demo only — no real payment.</p><input id="custName" placeholder="Your name" autocomplete="name"><input id="custPhone" placeholder="Phone" inputmode="tel" autocomplete="tel"><input id="custAddr" placeholder="Delivery address, Coimbatore" autocomplete="street-address">
+<button class="primary big" type="button" onclick="placeOrder()">Place demo order</button></div></div>
 <div class="toast" id="toast"></div>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=4"></script></body></html>
